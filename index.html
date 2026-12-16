@@ -342,17 +342,14 @@ nav.main.open::after{content:"";position:fixed;left:0;right:0;top:68px;bottom:0;
 @media(hover:none){.btn:hover,.weeks button:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 /* custom cursor + glow */
-.cglow,.cdot,.cring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;display:none}
-.cglow{width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,96,.10) 0%,rgba(200,245,96,.04) 35%,rgba(200,245,96,0) 70%);mix-blend-mode:screen;z-index:9998;transition:opacity .4s}
-.cdot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 1.5px rgba(15,16,18,.55)}
-.cring{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
-html.cc .cglow,html.cc .cdot,html.cc .cring{display:block}
-html.cc,html.cc *{cursor:none!important}
-html.cc input,html.cc textarea,html.cc select,html.cc [contenteditable]{cursor:text!important}
-html.cc.c-hov .cring{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,255,255,.12)}
-html.cc.c-down .cring{width:24px;height:24px;margin:-12px 0 0 -12px}
-html.cc.c-text .cring,html.cc.c-text .cdot{opacity:0}
-html.cc.c-out .cdot,html.cc.c-out .cring,html.cc.c-out .cglow{opacity:0}
+.cglow{position:fixed;left:0;top:0;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;pointer-events:none;z-index:9998;display:none;background:radial-gradient(circle,rgba(200,245,96,.16) 0%,rgba(200,245,96,.07) 30%,rgba(200,245,96,0) 68%);mix-blend-mode:screen;transition:opacity .4s}
+html.cc .cglow{display:block}
+html.c-out .cglow{opacity:0}
+@media (hover:hover) and (pointer:fine){
+html,body,*{cursor:url("data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M3 2.5v20l5.3-5 3.6 8 3.4-1.5-3.6-7.9h7.3z" fill="%23C8F560" stroke="%230F1012" stroke-width="1.6" stroke-linejoin="round"/></svg>") 3 2,auto!important}
+a,a *,button,button *,summary,label,select,[role=button],.spot,.pdot,.weeks button{cursor:url("data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><circle cx="4" cy="3.5" r="3.2" fill="none" stroke="%23C8F560" stroke-width="1.4" opacity=".9"/><path d="M4 3.5v21l5.6-5.3 3.8 8.5 3.6-1.6-3.8-8.4h7.7z" fill="%230F1012" stroke="%23C8F560" stroke-width="1.8" stroke-linejoin="round"/></svg>") 4 3,pointer!important}
+input,textarea,[contenteditable]{cursor:text!important}
+}
 </style>
 </head>
 <body>
@@ -677,21 +674,13 @@ const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
 }
 </script>
-<div class="cglow" aria-hidden="true"></div><div class="cring" aria-hidden="true"></div><div class="cdot" aria-hidden="true"></div>
+<div class="cglow" aria-hidden="true"></div>
 <script>
-(()=>{const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rmq=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!fine||rmq)return;
-const H=document.documentElement,d=document.querySelector('.cdot'),r=document.querySelector('.cring'),g=document.querySelector('.cglow');
-let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,gx=x,gy=y,on=false,raf=0;
-const tick=()=>{rx+=(x-rx)*.2;ry+=(y-ry)*.2;gx+=(x-gx)*.08;gy+=(y-gy)*.08;
-d.style.transform=`translate3d(${x}px,${y}px,0)`;r.style.transform=`translate3d(${rx}px,${ry}px,0)`;g.style.transform=`translate3d(${gx}px,${gy}px,0)`;
-raf=(Math.abs(x-rx)+Math.abs(y-ry)+Math.abs(x-gx)+Math.abs(y-gy)>.3)?requestAnimationFrame(tick):0};
-const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;
-if(!on){on=true;rx=gx=x;ry=gy=y;H.classList.add('cc')}H.classList.remove('c-out');
-const t=e.target;H.classList.toggle('c-text',!!(t.closest&&t.closest('input,textarea,select,[contenteditable]')));
-H.classList.toggle('c-hov',!!(t.closest&&t.closest('a,button,summary,label,[role=button],.spot,.pdot')));go()},{passive:true});
-addEventListener('pointerdown',()=>H.classList.add('c-down'));addEventListener('pointerup',()=>H.classList.remove('c-down'));
-document.addEventListener('mouseleave',()=>H.classList.add('c-out'));document.addEventListener('mouseenter',()=>H.classList.remove('c-out'));})();
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const H=document.documentElement,g=document.querySelector('.cglow');let x=0,y=0,gx=0,gy=0,on=false,raf=0;
+const tick=()=>{gx+=(x-gx)*.14;gy+=(y-gy)*.14;g.style.transform=`translate3d(${gx}px,${gy}px,0)`;raf=(Math.abs(x-gx)+Math.abs(y-gy)>.3)?requestAnimationFrame(tick):0};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!on){on=true;gx=x;gy=y;H.classList.add('cc')}H.classList.remove('c-out');if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+document.addEventListener('mouseleave',()=>H.classList.add('c-out'));})();
 </script>
 </body>
 </html>
