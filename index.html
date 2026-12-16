@@ -83,13 +83,13 @@ nav.main.open::after{content:"";position:fixed;left:0;right:0;top:68px;bottom:0;
 .ff{font-size:13px;color:var(--stone);margin-top:12px}
 .sig{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--stone);display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:36ch}
 .sig b{font-weight:600}
-.facts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--stone);max-width:44ch}.facts li{padding-left:16px;position:relative;line-height:1.45}.facts li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--volt)}.facts b{color:var(--paper);font-weight:600}.facts a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.hnote{margin-top:12px;font-size:14px;line-height:1.6;color:var(--stone);max-width:44ch}.hnote b{color:var(--paper);font-weight:600}.hnote a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line)}.hnote a:hover{border-color:var(--volt)}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--volt);flex:none}
 .shim{color:var(--paper)}
 .shine{position:relative;overflow:hidden}
 .shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh 3.6s ease-in-out infinite}
 @keyframes sh{0%,55%{left:-60%}100%{left:130%}}
-@media(max-width:860px){.hero-row{grid-template-columns:1fr}.lede,.sig,.facts{max-width:none}}
+@media(max-width:860px){.hero-row{grid-template-columns:1fr}.lede,.sig,.hnote{max-width:none}}
 
 /* profile card */
 .card{background:var(--gr);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,28px);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
@@ -361,13 +361,8 @@ nav.main.open::after{content:"";position:fixed;left:0;right:0;top:68px;bottom:0;
       <div class="ctas"><a class="btn v shine" href="https://forms.gle/7GEgj4mVM6KHEKpv8">Join the waitlist →</a><a class="btn o" href="https://www.linkedin.com/company/thryve-official/">LinkedIn ↗</a></div>
       <p class="ff">Opens a short Google Form in a new tab.</p>
       <p class="sig"><span class="pulse"></span><b class="shim">Waitlist open</b> · pre-launch · building in public</p>
-      <ul class="facts" aria-label="Where Thryve is today">
-        <li><b>Cleared</b> the first round at the Atal Incubation Centre</li>
-        <li><b>79K+</b> LinkedIn impressions in 28 days, building in public</li>
-        <li><b>25+</b> students applied to join the founding team</li>
-        <li><b>Early access</b> opens to the waitlist first, in 2027</li>
-        <li><b>Talk to us</b> <a href="mailto:founder@thryvespace.me">founder@thryvespace.me</a> · <a href="mailto:hello@thryvespace.me">hello@thryvespace.me</a></li>
-      </ul>
+      <p class="hnote"><b>Cleared</b> the first round at the Atal Incubation Centre · <b>79K+</b> LinkedIn impressions in 28 days · <b>25+</b> founding-team applications · early access in 2027</p>
+      <p class="hnote"><a href="mailto:founder@thryvespace.me">founder@thryvespace.me</a> · <a href="mailto:hello@thryvespace.me">hello@thryvespace.me</a></p>
     </div>
     <div class="card" aria-label="Example living profile">
       <div class="ph"><div class="av">A</div><div><p class="nm">Aanya, 20</p><small>Full-stack builder · 3rd year, B.Tech</small></div></div>
