@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F1012">
+<title>Thryve: proof of work, not paper</title>
+<meta name="description" content="Thryve is a professional network built on proof of work for Gen Z creators, builders and early professionals in India. A living portfolio, curated communities and real opportunities, all in one place.">
+<meta property="og:title" content="Thryve: your work is the resume">
+<meta property="og:description" content="A professional network built on proof of work for Gen Z builders in India. Join the waitlist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thryvespace.me/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F1012'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23C8F560'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Thryve landing page, final. Ink ground, Paper text, one Volt highlight per headline, Violet only in the team band.
+   Spacing scale: 4 8 12 16 24 32 48 64. Cards: radius 20, padding 24. Section rhythm: kicker, title, one-line aside, content. */
+:root{color-scheme:dark;--ink:#0F1012;--gr:#1E2024;--line:#2A2C31;--paper:#F4F3EE;--stone:#B4B4AC;--volt:#C8F560;--moss:#2E3A12;--vio:#B9ADFF;--plum:#2D2466;
+--h:'Space Grotesk',system-ui,sans-serif;--b:Inter,system-ui,sans-serif;--max:1240px;--pad:max(5vw,20px);--r:20px;--cp:24px;--gap:12px;
+--out:cubic-bezier(.16,1,.3,1);--in:cubic-bezier(.7,0,.84,0);--io:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,a,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.band{padding:clamp(64px,9vw,128px) 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--h);font-weight:700;margin:0;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,64px);line-height:1.02;max-width:16ch}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.mute{color:var(--stone)}
+.hl{color:var(--volt)}
+.kick{font-size:14px;color:var(--stone);margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--volt);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px var(--b);text-decoration:none;border:1px solid var(--line);transition:transform .15s var(--out),background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.v{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.btn.o:hover{background:var(--gr)}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,48px)}
+.head p{max-width:34ch;color:var(--stone);font-size:17px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+
+/* nav */
+nav.main{position:sticky;top:0;z-index:20;background:rgba(15,16,18,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.main .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{font:700 24px var(--h);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:8px}
+.logo::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--volt)}
+.links{display:flex;gap:22px;margin-left:auto;margin-right:8px;font-size:14px;position:relative}
+.links a{text-decoration:none;color:var(--stone);position:relative;padding:6px 0}
+.links a:hover,.links a.act{color:var(--paper)}
+.links a.act::after{content:"";position:absolute;left:-6px;right:-6px;top:-17px;height:3px;border-radius:0 0 4px 4px;background:var(--volt)}
+nav.main .btn{min-height:44px;padding:0 18px;font-size:14px}
+.menu{display:none;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;place-items:center;align-content:center;gap:5px;padding:0}
+.menu span{display:block;width:18px;height:2px;background:var(--paper);border-radius:2px;transition:transform .2s var(--io)}
+nav.main.open .menu span:first-child{transform:translateY(3.5px) rotate(45deg)}nav.main.open .menu span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:900px){.links{display:none}nav.main .btn{margin-left:auto}.menu{display:grid}
+nav.main.open .links{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px var(--pad) 16px;background:var(--ink);border-bottom:1px solid var(--line);font-size:17px;max-height:calc(100vh - 68px);overflow:auto;animation:mo .22s var(--out)}
+nav.main.open .links a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--paper)}nav.main.open .links a:last-child{border-bottom:0}nav.main.open .links a.act::after{display:none}
+nav.main.open::after{content:"";position:fixed;left:0;right:0;top:68px;bottom:0;background:rgba(5,5,6,.68);z-index:-1}}
+@keyframes mo{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:420px){nav.main .wrap{gap:8px}nav.main .btn{padding:0 14px;font-size:13px}.logo{font-size:22px;margin-right:0}}
+
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow-x:clip;padding:clamp(48px,8vw,104px) 0 clamp(48px,6vw,80px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(244,243,238,.16) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 60% 30%,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;z-index:-1;width:min(720px,80vw);aspect-ratio:1;right:-10%;top:-20%;background:radial-gradient(circle,rgba(200,245,96,.12),transparent 62%);pointer-events:none}
+.hero h1{font-size:clamp(44px,8.6vw,128px);line-height:.95;letter-spacing:-.05em;max-width:12ch}
+.hero h1 .sub{display:block;margin-top:.28em;font-size:.4em;line-height:1.1;letter-spacing:-.03em;color:#8d8f94}
+.rot{display:inline-block;position:relative;overflow:hidden;height:1.6em;vertical-align:bottom;color:var(--paper);font-weight:600}
+.rot span{display:block;white-space:nowrap}
+.rot span+span{position:absolute;left:0;top:0}
+.hero-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);margin-top:clamp(32px,5vw,64px);align-items:start}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--stone);max-width:36ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.ff{font-size:13px;color:var(--stone);margin-top:12px}
+.sig{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--stone);display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:36ch}
+.sig b{font-weight:600}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--volt);flex:none}
+.shim{color:var(--paper)}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh 3.6s ease-in-out infinite}
+@keyframes sh{0%,55%{left:-60%}100%{left:130%}}
+@media(max-width:860px){.hero-row{grid-template-columns:1fr}.lede,.sig{max-width:none}}
+
+/* profile card */
+.card{background:var(--gr);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,28px);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.ph{display:flex;gap:16px;align-items:center}
+.av{width:52px;height:52px;flex:none;border-radius:16px;background:var(--volt);color:var(--ink);display:grid;place-items:center;font:700 22px var(--h)}
+.nm{font:700 20px/1.2 var(--h);letter-spacing:-.01em}
+.ph small{display:block;color:var(--stone);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tag{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--stone)}
+.filt{display:flex;gap:4px;flex-wrap:wrap;padding:4px;background:var(--ink);border-radius:999px;width:max-content;max-width:100%}
+.filt button{font:500 13px var(--b);color:var(--stone);background:none;border:0;padding:8px 16px;min-height:44px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.filt button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.proof{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.proof li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px;transition:opacity .2s,transform .2s}
+.proof li.off{opacity:.18;transform:scale(.985)}
+.proof li>div{min-width:0;flex:1}.proof li>span,.proof li>em,.proof li>i{flex:none}.proof b{font-weight:600;font-size:15px;display:block}.proof small{color:var(--stone);font-size:13px}
+.st{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st.l{background:var(--volt);color:var(--ink)}.st.vo{background:var(--paper);color:var(--ink)}.st.s{border:1px solid var(--line);color:var(--stone)}
+.gridhead{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 8px;font-size:13px;color:var(--stone)}
+.weeks{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px}
+.weeks button{position:relative;aspect-ratio:1;border:0;border-radius:4px;background:var(--line);padding:0;cursor:pointer;transition:background .15s,transform .15s}
+.weeks button::after{content:"";position:absolute;inset:-2px}
+.weeks button:hover{transform:scale(1.25)}
+.weeks button.on{background:var(--volt)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stats div{background:var(--ink);border-radius:14px;padding:12px 16px}
+.stats b{font:700 26px var(--h);display:block;letter-spacing:-.02em}
+.stats small{color:var(--stone);font-size:13px}
+.note{font-size:13px;color:var(--stone);margin-top:12px}
+.odo{font-variant-numeric:tabular-nums;line-height:1.15}
+.oc{display:inline-block;height:1.15em;overflow:hidden;vertical-align:top;}
+.os{display:block;transition:transform 800ms var(--out)}
+.os span{display:block;height:1.15em;line-height:1.15em;text-align:center}
+@media(max-width:520px){.weeks{grid-template-columns:repeat(13,minmax(0,1fr))}.weeks button:nth-child(n+27){display:none}}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:24px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:48px;animation:m 40s linear infinite;font:700 clamp(26px,3.4vw,44px) var(--h);letter-spacing:-.03em;color:#6a6c71}
+.mq:hover div{animation-play-state:paused}
+.mq i{font-style:normal;color:var(--volt)}
+@keyframes m{to{transform:translateX(-50%)}}
+
+/* why */
+.prose p{font-size:18px;color:var(--stone);margin-bottom:16px;max-width:58ch}.prose p:last-child{margin-bottom:0}.prose p strong{color:var(--paper);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:clamp(40px,5vw,64px)}
+.facts div{background:var(--ink);padding:var(--cp)}
+.facts small{font-size:13px;color:var(--stone);display:block;margin-bottom:8px}
+.facts b{font:700 22px/1.2 var(--h);letter-spacing:-.02em;display:block;margin-bottom:4px}
+.facts span{font-size:14px;color:var(--stone)}
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child{grid-column:1/-1}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}}
+
+/* shared card surface */
+.pill article,.tool,.plan{border:1px solid var(--line);border-radius:var(--r);padding:var(--cp);display:flex;flex-direction:column}
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(200,245,96,.12),transparent 45%)}
+.spot:hover::before{opacity:1}
+.spot>*{position:relative}
+.team .spot::before{background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.4),transparent 45%)}
+
+/* pillars */
+.pill{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.pill article{min-height:300px;transition:background .2s,color .2s,border-color .2s}
+.pill .verb{font:700 clamp(34px,3.4vw,46px) var(--h);letter-spacing:-.04em;line-height:1;margin-bottom:auto}
+.pill h3{margin:24px 0 8px}.pill p{color:var(--stone);font-size:15px}
+.pill article:hover{background:var(--volt);color:var(--ink);border-color:var(--volt)}.pill article:hover p{color:var(--moss)}
+@media(max-width:1000px){.pill{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pill{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);scrollbar-width:none}.pill::-webkit-scrollbar{display:none}.pill article{min-height:240px;scroll-snap-align:start}}
+
+/* tools */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.tool{background:var(--gr);gap:12px}
+.lab{font-size:12px;font-weight:600;align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--stone)}
+.tool p{color:var(--stone);font-size:15px}
+.tool.big{grid-column:span 2;grid-row:span 2;background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.tool.big p{color:var(--moss)}.tool.big .lab{color:var(--volt)}
+.tool.big h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em}
+.feed{list-style:none;margin:8px 0 auto;padding:0;display:grid;gap:8px}.feed li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(15,16,18,.07);border:1px solid rgba(15,16,18,.12);min-width:0}.feed i{font-style:normal;font:600 12px/1 Inter,sans-serif;color:var(--moss);flex:none;width:24px}.feed b{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.feed em{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--ink);color:var(--volt);flex:none}.feed{margin-bottom:18px}.feed li.mine{background:var(--ink);border-color:var(--ink)}.feed li.mine b{color:var(--paper)}.feed li.mine i{color:var(--volt)}.feed li.mine em{background:var(--volt);color:var(--ink)}@media(max-width:600px){.feed li{align-items:flex-start}.feed b{font-size:14px;white-space:normal;line-height:1.35}.feed li:nth-child(n+4){display:none}}
+.drop{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.drop span{background:var(--ink);color:var(--paper);font-size:13px;padding:8px 12px;border-radius:12px}
+.composer{display:flex;gap:8px;flex-wrap:wrap}
+.composer input{flex:1 1 220px;min-height:44px;border-radius:12px;border:1px solid rgba(15,16,18,.25);background:rgba(15,16,18,.08);color:var(--ink);font:16px var(--b);padding:0 14px}
+.composer input::placeholder{color:var(--moss)}
+.composer input:focus-visible,.composer button:focus-visible{outline-color:var(--ink)}
+.composer button{position:relative;min-width:104px;min-height:44px;border-radius:12px;border:0;background:var(--ink);color:var(--volt);font:600 14px var(--b);padding:0 18px;cursor:pointer}
+.composer button:disabled{opacity:.5;cursor:default}
+.ck{position:absolute;inset:0;margin:auto;width:20px;height:20px;fill:none;stroke:var(--volt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;opacity:0}
+.composer button.done .cl{opacity:0}.composer button.done .ck{opacity:1;animation:ckd .18s var(--out) forwards}.composer button.done:disabled{opacity:1}
+@keyframes ckd{to{stroke-dashoffset:0}}
+.try{font-size:13px;color:var(--moss)}
+.metric{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.metric b{font:700 34px/1 var(--h);letter-spacing:-.03em;color:var(--paper)}
+.metric span{font-size:13px;color:var(--volt);background:rgba(200,245,96,.1);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chart{position:relative;height:132px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart text{font:500 12px var(--b);fill:var(--stone)}
+.tip{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);border:1px solid var(--line);color:var(--paper);font-size:12px;padding:4px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.exnote{font-size:12px;color:var(--stone)}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:32px;color:var(--stone);font-size:15px}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tool.big{grid-row:auto}.bento .tool:last-child{grid-column:span 2}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.tool.big,.bento .tool:last-child{grid-column:auto}}
+.tool,.plan{transition:transform .15s var(--out),box-shadow .15s,border-color .15s}
+@media(hover:hover){.tool:hover,.plan:hover{transform:translateY(-4px);box-shadow:0 24px 40px rgba(0,0,0,.6),0 8px 14px rgba(0,0,0,.4);border-color:#3a3d44}.tool.big:hover,.plan.pop:hover{border-color:var(--volt)}}
+
+
+/* prototype */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.res{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.res li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.rn{font:700 14px var(--h);color:var(--volt);padding-top:4px}
+.res p{color:var(--stone);font-size:15px;margin-top:6px;max-width:52ch}
+.res .rcta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;border-bottom:0}
+.res .rcta small{color:var(--stone);font-size:13px}
+.fv{background:var(--gr);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,28px)}
+.fvh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.fvh small{display:block;font-size:12px;color:var(--stone)}.fvh b{font:700 19px/1.25 var(--h)}
+.fvp{font-size:12px;font-weight:600;background:var(--volt);color:var(--ink);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.fvl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.fvl li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--ink)}
+.fvl b{display:block;font-size:15px}.fvl small{color:var(--stone);font-size:13px}
+.fvl button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--paper);font:600 13px var(--b);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.fvl button[aria-pressed=true]{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.pipe div{border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
+.pipe small{display:block;font-size:12px;color:var(--stone)}.pipe b{font:700 22px var(--h)}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+/* simulation */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.simc{border:1px solid var(--line);border-radius:var(--r);padding:var(--cp);display:flex;flex-direction:column;gap:16px}
+.simh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:flex;padding:4px;background:var(--gr);border-radius:999px}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--stone);font:500 13px var(--b);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:14px}
+.bar+.bar{margin-top:10px}
+.bar span{color:var(--stone)}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i em{display:block;height:100%;width:var(--w);background:var(--volt);border-radius:4px;transition:width .5s var(--out)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar.dim i em{background:#6a6c71}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.learn div{border:1px solid var(--line);border-radius:var(--r);padding:var(--cp)}
+.learn b{font:700 18px/1.25 var(--h);display:block;margin-bottom:8px}.learn p{color:var(--stone);font-size:15px}
+@media(max-width:900px){.sim,.learn{grid-template-columns:1fr}}
+@media(max-width:420px){.bar{grid-template-columns:minmax(0,1fr) 4.2em;row-gap:6px}.bar i{grid-column:1/-1;grid-row:2}}
+/* traction */
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.tr>div{border-top:1px solid var(--line);padding-top:24px}
+.tr b{font:700 clamp(48px,6.4vw,92px) var(--h);letter-spacing:-.05em;line-height:1;display:block;white-space:nowrap}
+.tr small{display:block;margin:16px 0 8px;font-weight:600;font-size:14px}
+.tr p{color:var(--stone);font-size:15px;max-width:34ch}
+.quote{margin-top:clamp(48px,6vw,80px);font:500 clamp(28px,4vw,52px)/1.15 var(--h);letter-spacing:-.02em;max-width:24ch}
+.quote .qw{transition:opacity .15s linear}
+@media(max-width:760px){.tr{grid-template-columns:1fr}}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.road::after{content:"";position:absolute;left:0;width:12.5%;top:9px;height:2px;background:var(--volt)}
+.road.rv::after{width:0;transition:width 1.2s var(--out) .4s}.road.rv.in::after{width:12.5%}
+.step{padding-right:24px;position:relative}
+.step i{display:block;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--ink);margin-bottom:24px;position:relative;z-index:1}
+.step.now i{border-color:var(--volt);background:var(--volt);box-shadow:0 0 0 6px var(--gr)}
+.step small{font-size:13px;color:var(--stone);display:block;margin-bottom:8px;white-space:nowrap}
+.step p{color:var(--stone);font-size:15px;margin-top:8px}
+@media(max-width:820px){.road{grid-template-columns:1fr;gap:32px;padding-left:40px}.road::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}.road::after,.road.rv.in::after{left:9px;top:0;width:2px;height:10%}.road.rv::after{width:2px;height:0;transition:height 1.2s .4s}.step i{position:absolute;left:-40px;top:2px}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.plan{gap:4px}
+.plan small{font-size:13px;color:var(--stone)}
+.plan h3{margin-top:4px}
+.plan .pr{font:700 clamp(28px,2.6vw,34px) var(--h);letter-spacing:-.03em;margin-top:16px;white-space:nowrap}
+.plan .per{font-size:13px;color:var(--stone)}
+.plan p{color:var(--stone);font-size:15px;margin:16px 0 24px}
+.plan .btn{margin-top:auto}
+.plan.pop{background:var(--gr);border-color:var(--volt)}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;background:var(--volt);color:var(--ink);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.plan:not(.pop) small:first-child{margin-top:30px}
+.fine{margin-top:16px;font-size:14px;color:var(--stone)}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan:not(.pop) small:first-child{margin-top:0}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+
+/* team */
+.team{background:var(--vio);color:var(--ink);border:0}
+.team .kick{color:var(--plum)}.team .kick::before{background:var(--ink)}
+.team .head p{color:var(--plum)}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(15,16,18,.18);border-radius:var(--r);overflow:hidden}
+.perks>div{background:var(--vio);padding:var(--cp)}
+.perks h3{font-size:18px;margin-bottom:8px}.perks p{color:var(--plum);font-size:15px}
+.more{display:none}
+.apply{margin-top:var(--gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.apply>div{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
+.apply ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.apply li b{display:block;font-weight:600}.apply li span{color:var(--stone);font-size:15px}
+.apply .cta{background:var(--plum);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.apply .cta h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em}
+.apply .cta p{color:#d9d3ff}
+.apply .btn.p{background:var(--vio);color:var(--ink);border-color:var(--vio);align-self:flex-start}
+@media(max-width:1000px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.perks,.apply{grid-template-columns:1fr}.perks:not(.all)>div:nth-child(n+5){display:none}.more{display:inline-flex;align-items:center;margin-top:var(--gap);min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(15,16,18,.3);background:none;color:var(--ink);font:600 15px var(--b);cursor:pointer}}
+
+/* faq */
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:500 clamp(18px,1.8vw,22px) var(--h);letter-spacing:-.01em;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 28px/1 var(--b);color:var(--volt);transition:transform .2s var(--io);flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 0 24px;color:var(--stone);max-width:66ch}
+.faq .a ul{margin:8px 0 0;padding-left:20px}.faq .a li{margin-bottom:8px}.faq .a strong{color:var(--paper);font-weight:500}
+
+/* connect + footer */
+.connect{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:end}
+.connect p{color:var(--stone);max-width:44ch;font-size:17px;margin-top:16px}
+.mail{font-size:14px;margin-top:12px}
+.connect .side{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.connect .ctas{margin-top:0;flex-direction:column;align-items:stretch}
+.orb{position:relative;display:block;width:168px;height:168px;flex:none;text-decoration:none;color:var(--paper)}
+.orb svg{width:100%;height:100%;overflow:visible}
+.orb text{font:500 14.5px var(--b);fill:var(--paper)}
+.orb .rt{transform-origin:100px 100px;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb .bc{position:absolute;inset:29%;border-radius:50%;background:var(--volt);display:grid;place-items:center;transition:transform .15s var(--out)}
+.orb .bc svg{width:38%;height:38%;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s var(--out)}
+.orb:hover .bc{transform:scale(1.06)}.orb:hover .bc svg{transform:translate(2px,-2px)}
+@media(max-width:860px){.connect{grid-template-columns:1fr}}
+.wm{font:700 clamp(56px,22vw,300px)/.78 var(--h);letter-spacing:-.07em;margin-top:clamp(48px,7vw,96px);display:flex;align-items:flex-start;gap:.04em;color:var(--paper);user-select:none}
+.wm::before{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--volt);margin-top:.1em;flex:none}
+.wm.pd::before{display:none}
+.wm .lt{display:inline-block}
+.pdot{width:.62em;height:.62em;flex:none;margin:.03em .02em 0 0;touch-action:pan-y;cursor:crosshair}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;padding:24px 0 40px;font-size:14px;color:var(--stone);border-top:1px solid var(--line);margin-top:32px}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--paper)}
+
+/* motion helpers */
+.spark{position:fixed;pointer-events:none;z-index:60;width:2px;height:10px;margin:-5px 0 0 -1px;background:var(--volt);border-radius:2px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--out),transform .6s var(--out)}
+.rv.in{opacity:1;transform:none}
+#platform,#tools,#demo,#model,#roadmap,#plans,#team,#faq{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+@media(max-width:560px){:root{--cp:20px}
+.ctas .btn{flex:1 1 100%}
+.filt{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}
+.stats{gap:6px}.stats div{padding:10px 12px}.stats b{font-size:22px}.stats small{font-size:12px}
+.proof li{padding:12px}
+.cta-row .btn{width:100%}.apply .btn.p{align-self:stretch}
+.faq summary{padding:16px 0}}
+@media(hover:none){.btn:hover,.weeks button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="main" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top">thryve</a>
+  <div class="links" id="links"><a href="#why">Why</a><a href="#platform">Platform</a><a href="#tools">Tools</a><a href="#demo">Prototype</a><a href="#model">Simulation</a><a href="#roadmap">Roadmap</a><a href="#plans">Plans</a><a href="#team">Team</a><a href="#faq">FAQ</a></div>
+  <a class="btn v" href="https://forms.gle/7GEgj4mVM6KHEKpv8">Join waitlist</a>
+  <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
+</div></nav>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+  <p class="kick" aria-label="For Gen Z builders in India"><span aria-hidden="true">For Gen Z <span class="rot" id="rot"><span>builders</span></span> in India</span></p>
+  <h1>Your work is the <span class="hl">resume.</span> <span class="sub">Proof of work, not paper.</span></h1>
+  <div class="hero-row">
+    <div>
+      <p class="lede">Thryve is a professional network built on proof of work for Gen Z creators, builders and early professionals. A living portfolio, curated communities and real opportunities, all in one place.</p>
+      <div class="ctas"><a class="btn v shine" href="https://forms.gle/7GEgj4mVM6KHEKpv8">Join the waitlist →</a><a class="btn o" href="https://www.linkedin.com/company/thryve-official/">LinkedIn ↗</a></div>
+      <p class="ff">Opens a short Google Form in a new tab.</p>
+      <p class="sig"><span class="pulse"></span><b class="shim">Waitlist open</b> · 3 weeks post-MVP · organic growth</p>
+    </div>
+    <div class="card" aria-label="Example living profile">
+      <div class="ph"><div class="av">A</div><div><p class="nm">Aanya, 20</p><small>Full-stack builder · 3rd year, B.Tech</small></div></div>
+      <div class="tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">Product</span><span class="tag">Event ops</span></div>
+      <div class="filt" role="group" aria-label="Filter proof">
+        <button data-f="all" aria-pressed="true">All proof</button><button data-f="l" aria-pressed="false">Linked</button><button data-f="vo" aria-pressed="false">Vouched</button><button data-f="s" aria-pressed="false">Self-added</button>
+      </div>
+      <ul class="proof" id="proof"></ul>
+      <div class="gridhead"><span>Drops, last 26 weeks</span><span id="wk">tap a week</span></div>
+      <div class="weeks" id="weeks"></div>
+      <div class="stats"><div><b id="dc">14</b><small>Drops shipped</small></div><div><b>9</b><small>Week streak</small></div><div><b>38</b><small>Profile views</small></div></div>
+      <p class="note">An example profile, not a real user. Every item shows whether it's linked, vouched for, or self-added.</p>
+    </div>
+  </div>
+</div></header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="why"><div class="wrap">
+  <div class="split">
+    <div><p class="kick">The gap Thryve exists to close</p><h2>Resumes hide <span class="hl">real work.</span></h2></div>
+    <div class="prose rv">
+      <p>Traditional resumes flatten people into job titles and bullet points. For Gen Z, the real story lives in <strong>projects, communities, side builds</strong> and the things they're learning in public.</p>
+      <p>Recruiters still screen for credentials, while emerging talent gets overlooked. Professional identity is scattered across LinkedIn, Notion, Discord and a dozen group chats.</p>
+      <p>Thryve brings it together with an <strong>identity-first profile built on proof of work</strong>, not just what you claim. Explore careers, join communities, build real experience and get discovered for what you can actually do.</p>
+    </div>
+  </div>
+  <div class="facts rv">
+    <div><small>Audience</small><b>18–22 early builders</b><span>Creators, freelancers & self-learners</span></div>
+    <div><small>Market</small><b>30M+ Gen Z in India</b><span>Digitally active & career-focused</span></div>
+    <div><small>Focus</small><b>Tier 1 & Tier 2</b><span>Colleges across India</span></div>
+    <div><small>The gap</small><b>Static resumes</b><span>Fragmented professional identity</span></div>
+    <div><small>Belief</small><b>Show the work</b><span>Not the paper</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="platform"><div class="wrap">
+  <div class="head"><div><p class="kick">One ecosystem</p><h2>Four ways <span class="hl">in.</span></h2></div><p>Explore, build, belong and get discovered.</p></div>
+  <div class="pill rv" id="pill"></div>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+  <div class="head"><div><p class="kick">Everything you need to prove it</p><h2>One toolkit, not <span class="hl">five apps.</span></h2></div><p>Every tool feeds the same living profile.</p></div>
+  <div class="bento rv">
+    <div class="tool big"><span class="lab">Core</span><h3>Proof-of-Work Drops</h3><p>Post what you shipped this week. Every Drop adds to your profile and can be shared as a recognition post.</p><ul class="feed" id="drops" aria-live="polite" aria-label="Example Drops from a sample profile"><li><i>W8</i><b>Shipped campus marketplace v2</b><em>Live link</em></li><li><i>W6</i><b>Ran a 40-person design sprint for the MUN</b><em>Vouched</em></li><li><i>W4</i><b>Wrote a teardown of 3 Gen Z apps</b><em>Doc</em></li><li><i>W2</i><b>First Figma case study, 12 screens</b><em>Figma</em></li></ul><form class="composer" id="compose"><input id="ci" name="drop" autocomplete="off" enterkeyhint="send" maxlength="60" placeholder="What did you ship this week?" aria-label="What did you ship this week?"><button type="submit" aria-describedby="trynote"><span class="cl">Drop it</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></form><small class="try" id="trynote">Try it. Nothing is saved or sent.</small></div>
+    <div class="tool"><span class="lab">Core</span><h3>Living Profile</h3><p>One proof-of-work profile that replaces the static resume: projects, links, skills and interests, updated as you grow.</p></div>
+    <div class="tool"><span class="lab">Thryve Pro</span><h3>Profile Analytics</h3><p>See who viewed your work, what they opened and how your profile performs, plus featured applicant status.</p><div class="metric"><b>38</b><span>views in 8 weeks</span></div><div class="chart" id="chart"><svg id="cs" role="img" aria-label="Example weekly profile views rising from 2 to 8 over eight weeks"></svg><div class="tip" id="tip" aria-hidden="true"></div></div><small class="exnote">Example data from Aanya's sample profile.</small></div>
+    <div class="tool"><span class="lab">Add-on</span><h3>AI Resume & Profile Audit</h3><p>Turn your proof of work into a clean resume and get a clear list of what to fix on your profile.</p></div>
+    <div class="tool"><span class="lab">For clubs & orgs</span><h3>Communities & Org Tools</h3><p>Spaces for clubs, MUNs and NGOs to run members and events, and to vouch for the work their people do.</p></div>
+    <div class="tool"><span class="lab">At 10K+ users</span><h3>Hiring Marketplace</h3><p>Companies find you by skills and verified work, not just your college name. Opens once the network is dense enough.</p></div>
+  </div>
+  <div class="cta-row"><a class="btn v" href="https://forms.gle/7GEgj4mVM6KHEKpv8">Get early access →</a><span>Or <a href="#team">join the team</a> and get the whole toolkit first.</span></div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+  <div class="head"><div><p class="kick">Prototype</p><h2>Already clickable, <span class="hl">not just slides.</span></h2></div><p>We built the student, club and founder flows before writing production code.</p></div>
+  <div class="demo rv">
+    <ol class="res">
+      <li><span class="rn">01</span><div><h3>Stitch prototype</h3><p>13 screens in the Thryve design system: 5 student, 4 club and hiring, and 4 founder desktop screens, linked into a click-through prototype.</p></div></li>
+      <li><span class="rn">02</span><div><h3>AI Studio demo</h3><p>A working MVP with a student view and a founder view. Founders see their strongest matches for a role, shortlist them and move them through a pipeline.</p></div></li>
+      <li><span class="rn">03</span><div><h3>Three mini-apps</h3><p>Proof Check, Club Page Builder and Internship Brief: small tools that show how Thryve helps before the full network opens.</p></div></li>
+      <li class="rcta"><a class="btn o" href="https://in.linkedin.com/in/naman-kachroo">Ask the founder for a walkthrough ↗</a><small>Private preview. Demos on request.</small></li>
+    </ol>
+    <div class="fv" aria-label="Illustration of the founder view">
+      <div class="fvh"><div><small>Role</small><b>Social media design intern</b></div><span class="fvp" id="fvc">3 strong matches</span></div>
+      <ul class="fvl" id="fvl"></ul>
+      <div class="pipe"><div><small>Matched</small><b id="pm1">3</b></div><div><small>Shortlisted</small><b id="pm2">0</b></div><div><small>Interview</small><b>0</b></div></div>
+      <p class="note">An illustration of the founder view in our prototype. Names are fictional.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="traction"><div class="wrap">
+  <div class="head"><div><p class="kick">Early signal, real momentum</p><h2>Three weeks after <span class="hl">MVP.</span></h2></div></div>
+  <div class="tr rv">
+    <div><b>3 weeks</b><small>Of organic traction post-MVP</small><p>Rapid waitlist growth with minimal resources and a community-led start.</p></div>
+    <div><b>C-level</b><small>Executive & founder interest</small><p>Industry validation from startup founders and senior leaders early on.</p></div>
+    <div><b>₹99–199</b><small>Comfortable monthly pricing</small><p>User research points to a clear willingness to pay for the right access.</p></div>
+  </div>
+  <p class="quote">The signal is consistent: young talent wants a place to show actual work and skills, and the people hiring want a better way to find them.</p>
+</div></section>
+
+<section class="band" id="model"><div class="wrap">
+  <div class="head"><div><p class="kick">Tested before launch</p><h2>We simulated the launch <span class="hl">first.</span></h2></div><p>A model, not real data. 40 AI personas reacted to the launch, then 10,000 simulated users ran for 12 weeks.</p></div>
+  <div class="sim rv">
+    <div class="simc">
+      <h3>40-persona run: what 22 students did</h3>
+      <div class="fun" id="fun"></div>
+      <p class="note">The biggest drop is between signing up and building a profile.</p>
+    </div>
+    <div class="simc">
+      <div class="simh"><h3>10,000-user run, week 12</h3><div class="seg" role="group" aria-label="Metric"><button aria-pressed="true" data-m="0">Profiles built</button><button aria-pressed="false" data-m="1">Monthly revenue</button></div></div>
+      <div class="scn" id="scn"></div>
+      <p class="note">Medians across 100 runs per scenario.</p>
+    </div>
+  </div>
+  <div class="learn rv">
+    <div><b>The hook works.</b><p>"Proof of work, not paperwork" landed hardest with Tier 2 and non-CS students, who feel invisible on LinkedIn.</p></div>
+    <div><b>Cold start is the risk.</b><p>By week 3, most agents asked who is actually hiring. Hiring partners at launch moved both profiles and revenue the most.</p></div>
+    <div><b>Clubs are the cheapest channel.</b><p>Club leads were the most willing to bring 20 to 50 members each, in exchange for a public club page.</p></div>
+  </div>
+  <p class="fine">Claude agent-based model. The odds behind it are assumptions, not measured data, so it compares options rather than forecasting results.</p>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+  <div class="head"><div><p class="kick">How Thryve grows</p><h2>Community first. <span class="hl">Marketplace later.</span></h2></div><p>We're in the first stage now.</p></div>
+  <div class="road rv">
+    <div class="step now"><i></i><small>0 – 500 users · now</small><h3>Seed the network</h3><p>Founder-led outreach, curated micro-groups and manual onboarding. Quality over scale.</p></div>
+    <div class="step"><i></i><small>500 – 2,000 users</small><h3>Activate the loop</h3><p>Proof of Work Drops and shareable recognition posts turn members into the growth engine.</p></div>
+    <div class="step"><i></i><small>2,000 – 10,000 users</small><h3>Campus expansion</h3><p>Campus ambassadors, hackathons and local micro-networks build density where it matters.</p></div>
+    <div class="step"><i></i><small>10,000+ users</small><h3>Get discovered</h3><p>Open the hiring marketplace and connect verified talent with companies that value proof of work.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="plans"><div class="wrap">
+  <div class="head"><div><p class="kick">Ways to Thryve</p><h2>Built around how <span class="hl">you grow.</span></h2></div><p>Not one fixed model.</p></div>
+  <div class="plans rv">
+    <div class="plan pop"><span class="badge">Most popular</span><small>For individuals</small><h3>Thryve Pro</h3><div class="pr">₹149–199</div><span class="per">per month</span><p>Featured applicant status and advanced profile analytics for people who want an edge.</p><a class="btn v" href="https://forms.gle/7GEgj4mVM6KHEKpv8">Join waitlist</a></div>
+    <div class="plan"><small>For builders</small><h3>Agency services</h3><div class="pr">₹299–499</div><span class="per">one-time</span><p>Profile audits and AI-assisted resume creation, made for early professionals.</p><a class="btn o" href="https://forms.gle/7GEgj4mVM6KHEKpv8">Join waitlist</a></div>
+    <div class="plan"><small>For companies</small><h3>Hiring marketplace</h3><div class="pr">₹1,999–2,500</div><span class="per">per successful hire</span><p>Access a talent pool verified by proof of work, not just credentials on paper.</p><a class="btn o" href="mailto:namankachroo@hotmail.com?subject=Thryve%20hiring">Talk to us</a></div>
+    <div class="plan"><small>For organizations</small><h3>Organization SaaS</h3><div class="pr">₹499–999</div><span class="per">per month</span><p>Club and event management tools built for college communities and agencies.</p><a class="btn o" href="mailto:namankachroo@hotmail.com?subject=Thryve%20for%20organizations">Talk to us</a></div>
+  </div>
+  <p class="fine">Joining the waitlist is free. Final pricing will be confirmed at launch.</p>
+</div></section>
+
+<section class="band team" id="team"><div class="wrap">
+  <div class="head"><div><p class="kick">What you get on the team</p><h2>Build Thryve with us.</h2></div><p>Thryve is early and the team is small. There is no fixed playbook yet, so the work you do here decides what the product becomes.</p></div>
+  <div class="perks rv" id="perks"></div>
+  <button class="more" id="pm" aria-expanded="false" aria-controls="perks">Show all 8 perks</button>
+  <div class="apply rv">
+    <div><h3>Join the team, get full access.</h3><p class="mute" style="margin-top:12px">Everyone on Team Thryve gets the toolkit before anyone else. You use it every day, help shape it, and build your own proof-of-work profile while you're at it.</p>
+      <ul><li><b>Thryve Pro, on us</b><span>Profile analytics and featured status, free while you're on the team.</span></li><li><b>Every new tool, first</b><span>Try Drops, analytics and the AI resume builder before public launch.</span></li><li><b>A say in what we build</b><span>You test features first, and your feedback goes straight into the roadmap.</span></li><li><b>Your team work, on your profile</b><span>What you ship for Thryve becomes proof of work you can show anyone.</span></li></ul></div>
+    <div class="cta"><div><p style="font-size:14px;margin-bottom:12px">Open application</p><h3>Join the early team</h3><p style="margin-top:12px">Tell us what you have built and which team you want to work with. The application takes 8–10 minutes.</p></div>
+      <div><a class="btn p" href="https://tally.so/r/8NxDek">Apply to join Thryve ↗</a><p style="font-size:13px;margin-top:12px">Reviewed by the founder. Opens in a new tab.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap split">
+  <div><p class="kick">Questions, answered</p><h2>Still <span class="hl">unsure?</span></h2><p class="mute" style="margin-top:16px">Ask us on <a href="https://www.linkedin.com/company/thryve-official/">LinkedIn</a>.</p></div>
+  <div class="faq" id="faqs"></div>
+</div></section>
+
+<section class="band" id="connect"><div class="wrap">
+  <div class="connect">
+    <div><h2>Let's <span class="hl">connect.</span></h2><p>We're opening Thryve to a small early group first. Join the waitlist or reach out on LinkedIn and tell us what you're building.</p><p class="mail"><a href="mailto:namankachroo@hotmail.com?subject=Thryve%20waitlist">namankachroo@hotmail.com</a></p></div>
+    <div class="side">
+      <a class="orb" href="https://forms.gle/7GEgj4mVM6KHEKpv8" aria-label="Join the waitlist"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><g class="rt"><text><textPath href="#cp" textLength="502" lengthAdjust="spacing">join the waitlist · proof of work · join the waitlist · proof of work · </textPath></text></g></svg><span class="bc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <div class="ctas"><a class="btn v" href="https://forms.gle/7GEgj4mVM6KHEKpv8">Join the waitlist →</a><a class="btn o" href="https://tally.so/r/8NxDek">Join the team ↗</a><a class="btn o" href="https://in.linkedin.com/in/naman-kachroo">Connect with founder ↗</a></div>
+    </div>
+  </div>
+  <div class="wm" aria-hidden="true">thryve</div>
+  <footer class="foot"><span>Proof of work, not paperwork.</span><ul><li><a href="https://www.linkedin.com/company/thryve-official/">Thryve on LinkedIn</a></li><li><a href="https://in.linkedin.com/in/naman-kachroo">Naman Kachroo</a></li><li><a href="#faq">FAQ</a></li><li><a href="/privacy">Privacy</a></li><li><a href="#top">Top ↑</a></li></ul></footer>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,canHover=matchMedia('(hover:hover)').matches,A=window.anime;
+
+const proof=[
+ {t:'Campus marketplace app',d:'Live link · GitHub repo',k:'l',lab:'Linked'},
+ {t:'Led tech fest ops, 1,200 attendees',d:'Vouched by the organising club',k:'vo',lab:'Vouched'},
+ {t:'Freelance landing pages',d:'2 clients · added by Aanya',k:'s',lab:'Self-added'}];
+const ul=document.getElementById('proof');
+ul.innerHTML=proof.map(p=>`<li data-k="${p.k}"><div><b>${p.t}</b><small>${p.d}</small></div><span class="st ${p.k}">${p.lab}</span></li>`).join('');
+const btns=document.querySelectorAll('.filt button');
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;ul.querySelectorAll('li').forEach(li=>li.classList.toggle('off',f!=='all'&&li.dataset.k!==f))}));
+
+const on=new Set([3,6,9,11,14,17,18,19,20,21,22,23,24,25]);
+const W=document.getElementById('weeks'),wk=document.getElementById('wk'),dc=document.getElementById('dc');
+W.innerHTML=Array.from({length:26},(_,i)=>`<button aria-label="Week ${i+1}" aria-pressed="${on.has(i)}" class="${on.has(i)?'on':''}"></button>`).join('');
+W.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{const n=b.classList.toggle('on');b.setAttribute('aria-pressed',n);wk.textContent=`Week ${i+1}: ${n?'Drop shipped':'no Drop'}`}));
+
+const roles=['developers','designers','creators','freelancers','club leads','self-learners','MUN delegates','builders'];
+const row=roles.map(r=>`<span>${r}</span><i>●</i>`).join('');
+document.getElementById('mq').innerHTML=row+row;
+
+const pill=[['Explore','Find your direction','Discover career paths, startups and industries through curated content and high-signal communities.'],
+ ['Access','Turn learning into experience','Find internships, real projects and early work that give you something concrete to show and grow from.'],
+ ['Belong','Grow with your people','Join student communities, MUNs, NGOs and collaboratives. Build alongside people who push you forward.'],
+ ['Get seen','Be seen for your work','Let companies find and hire you through skills, activity and verified proof of work, not credentials alone.']];
+document.getElementById('pill').innerHTML=pill.map(p=>`<article><span class="verb">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
+
+const perks=[['Build something from day one','You join before the product is set. Your ideas and your work decide what Thryve becomes.'],
+ ['Proof of work, not just a certificate','You ship real features, campaigns, designs and events, and you get links to show for it.'],
+ ['Work directly with the founders','No layers of managers: you get fast feedback and real responsibility early.'],
+ ['Learn how a startup actually runs','You see product, growth, partnerships and operations up close, not just your own role.'],
+ ['Your work gets seen','Thryve is about being discovered for what you build. That starts with the team.'],
+ ['Flexible and remote-friendly','You commit the hours you can and work around college.'],
+ ['Grow with us','The people who show up and deliver now are first in line for bigger roles as Thryve grows.'],
+ ['Bring your people','You get referral credit for bringing talented friends onto the team.']];
+const pk=document.getElementById('perks');
+pk.innerHTML=perks.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+const pm=document.getElementById('pm');
+pm.addEventListener('click',()=>{const o=pk.classList.toggle('all');pm.setAttribute('aria-expanded',o);pm.textContent=o?'Show fewer':'Show all 8 perks'});
+
+const faqs=[['What is Thryve?','A professional network built on proof of work. Instead of a static resume, you get a living profile of what you\'ve actually built, plus communities to grow with and, later, companies that hire on skills.'],
+ ['Who is it for?','Early builders aged 18–22, mostly at Tier 1 and Tier 2 colleges in India. That includes developers, designers, creators, freelancers, club leads and self-learners. If you make things, it\'s for you.'],
+ ['How does Thryve verify the work people add?','We\'re building verification in layers:<ul><li><strong>Proof, not claims.</strong> Projects link to the real thing: repos, live sites, designs and event pages.</li><li><strong>Vouched by people who were there.</strong> Clubs, teammates and organisations can confirm your role.</li><li><strong>A trail over time.</strong> Regular Drops build a history that\'s much harder to fake than one resume line.</li><li><strong>Clear labels.</strong> Every item shows whether it\'s linked, vouched for, or self-added, so nobody is misled.</li></ul>'],
+ ['When can I start using it?','We\'re opening Thryve to a small early group first, straight from the waitlist. Join the waitlist and we\'ll reach out when your spot opens.'],
+ ['Does it cost anything?','Joining the waitlist is free. Paid options such as Thryve Pro are listed under <a href="#plans">Plans</a>, and final pricing will be confirmed at launch.'],
+ ['How do referrals work?','Create your referral code from your name and phone number, then share it. Your friend adds it when they join the waitlist, and the referral is credited to you.'],
+ ['I run a club or a company. Can we use Thryve?','Yes. Clubs and organisations get member and event tools, and companies get access to proof-of-work talent through the hiring marketplace. <a href="mailto:namankachroo@hotmail.com?subject=Thryve%20for%20organizations">Email us</a> and tell us what you need.'],
+ ['Can I help build Thryve?','We\'re hiring early teammates across engineering, design, product, growth, content, community, partnerships and operations. <a href="https://tally.so/r/8NxDek">Apply here</a>. It takes 8–10 minutes.']];
+document.getElementById('faqs').innerHTML=faqs.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><div class="a">${f[1]}</div></details>`).join('');
+
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+/* nav + mobile menu */
+const nv=document.querySelector('nav.main'),mb=nv.querySelector('.menu');
+const shut=()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',e=>{if(e.target===nv&&nv.classList.contains('open'))shut()});
+nv.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',shut));
+addEventListener('resize',()=>{if(innerWidth>900)shut()});
+const navA=[...document.querySelectorAll('.links a')];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+navA.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)secIO.observe(t)});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+/* spotlight cards */
+document.querySelectorAll('.card,.tool,.plan,.pill article,.perks>div').forEach(e=>e.classList.add('spot'));
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
+
+
+/* rotating word */
+const rot=document.getElementById('rot');
+if(!rm&&rot){const words=['builders','developers','designers','creators','club leads','self-learners'];let wi=0;const meas=t=>{const m=document.createElement('span');m.textContent=t;m.style.cssText='position:absolute;visibility:hidden';rot.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();return w};
+setInterval(()=>{if(document.hidden)return;const old=rot.firstElementChild,nx=words[++wi%words.length],w0=rot.getBoundingClientRect().width,w1=meas(nx),ns=document.createElement('span');ns.textContent=nx;rot.appendChild(ns);const ez={duration:350,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'};rot.animate([{width:w0+'px'},{width:w1+'px'}],ez);old.animate([{transform:'translateY(0)'},{transform:'translateY(-110%)'}],ez);ns.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],ez).onfinish=()=>{old.remove();ns.style.position='static'}},2000)}
+
+/* odometer */
+const odo=(el,val,anim)=>{const ds=String(val).split('');el.setAttribute('aria-label',val);el.innerHTML=ds.map(()=>`<span class="oc" aria-hidden="true"><span class="os">${Array.from({length:40},(_,k)=>`<span>${k%10}</span>`).join('')}</span></span>`).join('');const cols=[...el.querySelectorAll('.os')];const set=()=>cols.forEach((c,i)=>{c.style.transitionDuration=(700+70*i)+'ms';c.style.transform=`translateY(${-(i*10+(+ds[i]))*2.5}%)`});if(!anim||rm){cols.forEach(c=>c.style.transition='none');set();return}requestAnimationFrame(()=>requestAnimationFrame(set))};
+document.querySelectorAll('.stats b').forEach(b=>{b.classList.add('odo');odo(b,b.textContent.trim(),true)});
+W.addEventListener('click',()=>odo(dc,W.querySelectorAll('.on').length,false));
+
+/* scroll-lit quote */
+const qt=document.querySelector('.quote');
+qt.setAttribute('aria-label',qt.textContent);qt.innerHTML=qt.textContent.split(' ').map(w=>`<span class="qw" aria-hidden="true">${w}</span>`).join(' ');
+const qw=[...qt.querySelectorAll('.qw')];
+if(!rm){let tk=false;const upd=()=>{tk=false;const r=qt.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.4)));qw.forEach((w,i)=>{w.style.opacity=(.16+.84*Math.min(1,Math.max(0,p*qw.length*1.15-i))).toFixed(2)})};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()}
+
+/* tilt card */
+const card=document.querySelector('.card');
+if(!rm&&canHover){card.style.transition='transform .25s ease-out';card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1200px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`});card.addEventListener('pointerleave',()=>{card.style.transform=''})}
+
+/* drops ripple */
+if(A&&!rm)W.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const bs=[...W.children];A({targets:bs,scale:[{value:1.35,duration:180},{value:1,duration:420}],delay:A.stagger(28,{from:bs.indexOf(b)}),easing:'easeOutQuad'})});
+
+
+/* drop composer: validation, morph to check, success */
+const fm=document.getElementById('compose'),fi=document.getElementById('ci'),dl=document.getElementById('drops'),cbtn=fm.querySelector('button');
+const syncB=()=>{cbtn.disabled=!fi.value.trim()};fi.addEventListener('input',syncB);syncB();
+fm.addEventListener('submit',e=>{e.preventDefault();const v=fi.value.replace(/\s+/g,' ').trim();if(!v)return;const s=document.createElement('li');s.className='mine';s.innerHTML='<i>Now</i><b></b><em>You</em>';s.querySelector('b').textContent=v.slice(0,60);dl.prepend(s);while(dl.children.length>4)dl.lastElementChild.remove();fi.value='';syncB();if(!rm){s.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'});cbtn.classList.add('done');cbtn.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'});setTimeout(()=>cbtn.classList.remove('done'),1200)}});
+
+/* analytics chart (inline SVG, example data) */
+const cs=document.getElementById('cs'),tip=document.getElementById('tip'),cd=[2,3,3,4,5,6,7,8];
+const chart=()=>{const Wd=cs.clientWidth,Ht=cs.clientHeight;if(!Wd)return;const pl=4,pr=4,pt=14,pb=22,mx=9,xs=i=>pl+i*(Wd-pl-pr)/(cd.length-1),ys=v=>pt+(1-v/mx)*(Ht-pt-pb);
+const pts=cd.map((v,i)=>[xs(i),ys(v)]);let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+cs.innerHTML=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8F560" stop-opacity=".35"/><stop offset="1" stop-color="#C8F560" stop-opacity="0"/></linearGradient></defs><path d="${d} L${xs(cd.length-1)},${Ht-pb} L${xs(0)},${Ht-pb}Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#C8F560" stroke-width="2"/>${cd.map((v,i)=>`<text x="${xs(i)}" y="${Ht-4}" text-anchor="${i===0?'start':i===cd.length-1?'end':'middle'}">W${i+1}</text>`).join('')}<line id="xh" y1="${pt-6}" y2="${Ht-pb}" stroke="#5a5c61" stroke-dasharray="3 3" opacity="0"/><circle id="xd" r="4" fill="#C8F560" opacity="0"/>`;
+const xh=cs.querySelector('#xh'),xd=cs.querySelector('#xd');
+cs.onpointermove=e=>{const r=cs.getBoundingClientRect(),i=Math.max(0,Math.min(cd.length-1,Math.round((e.clientX-r.left-pl)/((Wd-pl-pr)/(cd.length-1)))));const [x,y]=pts[i];xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('opacity',1);xd.setAttribute('cx',x);xd.setAttribute('cy',y);xd.setAttribute('opacity',1);tip.textContent=`Week ${i+1}: ${cd[i]} views`;tip.style.left=Math.max(40,Math.min(Wd-40,x))+'px';tip.style.opacity=1};
+cs.onpointerleave=()=>{xh.setAttribute('opacity',0);xd.setAttribute('opacity',0);tip.style.opacity=0}};
+const cro=new ResizeObserver(chart);cro.observe(cs);
+
+/* magnetic CTAs + click spark */
+if(!rm&&canHover)document.querySelectorAll('.btn.v').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.3).toFixed(1)}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+document.addEventListener('click',e=>{const b=e.target.closest('.btn.v,.composer button');if(!b||rm)return;for(let k=0;k<8;k++){const s=document.createElement('i');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);const a=k/8*Math.PI*2,r0=`rotate(${a+Math.PI/2}rad)`;s.animate([{transform:r0,opacity:1},{transform:`translate(${Math.cos(a)*28}px,${Math.sin(a)*28}px) ${r0}`,opacity:0}],{duration:450,easing:'ease-out'}).onfinish=()=>s.remove()}});
+
+/* wordmark: letters rise + particle dot */
+const wm=document.querySelector('.wm');
+if(!rm){wm.innerHTML=wm.textContent.split('').map(c=>`<span class="lt">${c}</span>`).join('');const lts=[...wm.querySelectorAll('.lt')];lts.forEach(l=>{l.style.opacity=0});const wio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;wio.disconnect();lts.forEach((l,i)=>l.animate([{transform:'translateY(60%) rotate(9deg)',opacity:0},{transform:'none',opacity:1}],{duration:620,delay:i*32,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'}))},{threshold:.4});wio.observe(wm);
+const cv=document.createElement('canvas');cv.className='pdot';cv.setAttribute('aria-hidden','true');wm.prepend(cv);wm.classList.add('pd');const cx=cv.getContext('2d');let P=[],S=0,run=false,mx=-1e4,my=-1e4;const dpr=Math.min(2,devicePixelRatio||1);
+const paint=()=>{cx.clearRect(0,0,S,S);cx.fillStyle='#C8F560';const d=Math.max(1.5,S/48);P.forEach(p=>{cx.beginPath();cx.arc(p.x,p.y,d,0,6.283);cx.fill()})};
+const setup=()=>{S=cv.clientWidth;if(!S)return;cv.width=S*dpr;cv.height=S*dpr;cx.setTransform(dpr,0,0,dpr,0,0);P=[];const r=S/2-3,st=Math.max(4,S/24);for(let y=-r;y<=r;y+=st)for(let x=-r;x<=r;x+=st)if(x*x+y*y<=r*r)P.push({hx:S/2+x,hy:S/2+y,x:S/2+x,y:S/2+y,vx:0,vy:0});paint()};
+const tick=()=>{let moving=false;const R=S*.38;P.forEach(p=>{const dx=p.x-mx,dy=p.y-my,dd=Math.sqrt(dx*dx+dy*dy);if(dd<R){const f=(1-dd/R)*5/(dd+.01);p.vx+=dx*f;p.vy+=dy*f}p.vx+=(p.hx-p.x)*.08;p.vy+=(p.hy-p.y)*.08;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;if(Math.abs(p.vx)+Math.abs(p.vy)>.05||Math.abs(p.hx-p.x)+Math.abs(p.hy-p.y)>.3)moving=true});paint();if(moving||mx>-1e3)requestAnimationFrame(tick);else run=false};
+const kick=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;kick()});
+cv.addEventListener('pointerleave',()=>{mx=my=-1e4;kick()});
+cv.addEventListener('pointerdown',()=>{P.forEach(p=>{const a=Math.random()*6.283,s=Math.random()*S*.09;p.vx+=Math.cos(a)*s;p.vy+=Math.sin(a)*s});kick()});
+const pro=new ResizeObserver(setup);pro.observe(cv)}
+
+/* founder view illustration */
+const cands=[['Riya S.','BBA, 2nd year · 4 linked, 2 vouched'],['Kabir M.','B.Des, 3rd year · 6 linked'],['Ishita P.','Mass media, 2nd year · 3 linked, 3 vouched']];
+const fvl=document.getElementById('fvl'),pm2=document.getElementById('pm2');
+fvl.innerHTML=cands.map(c=>`<li><div><b>${c[0]}</b><small>${c[1]}</small></div><button aria-pressed="false">Shortlist</button></li>`).join('');
+fvl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',o);b.textContent=o?'Shortlisted ✓':'Shortlist';pm2.textContent=fvl.querySelectorAll('[aria-pressed=true]').length;if(!rm)b.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:220,easing:'cubic-bezier(.16,1,.3,1)'})});
+
+/* simulation bars (model output) */
+const fun=[['Saw the launch',22],['Signed up',14],['Built a profile',6],['Joined a Drop',4],['Would pay',2]];
+document.getElementById('fun').innerHTML=fun.map(f=>`<div class="bar"><span>${f[0]}</span><i><em style="--w:${(f[1]/22*100).toFixed(1)}%"></em></i><b>${f[1]} · ${Math.round(f[1]/22*100)}%</b></div>`).join('');
+const scn=[['A. Plan as written',1240,1600],['B. + 8 hiring partners',2300,29800],['C. + club pages, 5-min import',1880,2500],['D. All changes + ₹99 boost',3630,28400]];
+const scEl=document.getElementById('scn'),segB=document.querySelectorAll('.seg button');
+const drawS=m=>{const mx=Math.max(...scn.map(r=>r[m+1]));scEl.innerHTML=scn.map(r=>`<div class="bar${r[m+1]===mx?'':' dim'}"><span>${r[0]}</span><i><em style="--w:${(r[m+1]/mx*100).toFixed(1)}%"></em></i><b>${m?'₹':''}${r[m+1].toLocaleString('en-IN')}</b></div>`).join('')};
+drawS(0);segB.forEach(b=>b.addEventListener('click',()=>{segB.forEach(x=>x.setAttribute('aria-pressed',x===b));drawS(+b.dataset.m)}));
+
+/* reveal on scroll */
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+}
+</script>
+</body>
+</html>
